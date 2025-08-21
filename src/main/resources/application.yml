@@ -1,0 +1,22 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOST:eureka-server}   # Docker service name
+    metadata-map:
+      total-avail-memory: "1GB"
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      default-zone: ${EUREKA_URL:http://${EUREKA_HOST:eureka-server}:8761/eureka/}
+
+logging:
+  level:
+    com.netflix.eureka: OFF
+    com.netflix.discovery: OFF
